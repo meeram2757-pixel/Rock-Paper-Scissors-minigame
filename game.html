@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - Live Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="game-page">
+    <nav class="top-nav">
+        <a href="index.html" class="nav-logo"> Home</a>
+        <div class="nav-links">
+            <a href="game.html" class="nav-link active">Live game</a>
+            <a href="#" class="nav-link">Rules</a>
+        </div>
+        <div class="nav-right">
+            <span class="balance">OX</span>
+            <div class="user-avatar"></div>
+        </div>
+    </nav>
+
+    <main class="game-main">
+        <div class="game-container">
+
+            <!-- Left Panel -->
+            <aside class="right-panel panel-glass">
+                <div class="choice-buttons">
+                    <button class="choice-btn" onclick="playGame('rock')" data-choice="rock">
+                        <span class="choice-emoji">✊</span>
+                    </button>
+                    <button class="choice-btn" onclick="playGame('scissors')" data-choice="scissors">
+                        <span class="choice-emoji">✌️</span>
+                    </button>
+                    <button class="choice-btn" onclick="playGame('paper')" data-choice="paper">
+                        <span class="choice-emoji">🖐️</span>
+                    </button>
+                </div>
+
+                <div class="results" id="results">
+                    <p id="user-choice">Your Choice: —</p>
+                    <p id="computer-choice">Computer Choice: —</p>
+                    <p id="outcome">Outcome: —</p>
+                </div>
+
+                <div class="round-display">
+                    <span>Round</span>
+                    <span id="round-number">1 / 9</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="ready-btn" id="reset-btn" onclick="resetGame()">Reset Scores</button>
+                </div>
+            </aside>
+
+
+            <!-- Right Panel -->
+            <aside class="left-panel panel-glass">
+                <div class="players-info">
+                    <div class="player-avatar-wrapper">
+                        <div class="player-avatar user-avatar-circle">
+                            <span>YOU</span>
+                        </div>
+                        <span class="ready-tag">READY</span>
+                    </div>
+                    <span class="vs-icon">×</span>
+                    <div class="player-avatar-wrapper">
+                        <div class="player-avatar cpu-avatar-circle">
+                            <span>CPU</span>
+                        </div>
+                        <span class="ready-tag">READY</span>
+                    </div>
+                </div>
+
+                <div class="countdown-section">
+                    <span class="countdown-label">Countdown</span>
+                    <div class="countdown-display">
+                        <span id="countdown-main">—</span>
+                        <span id="countdown-sub"></span>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="my-bets">My Rounds</button>
+                    <button class="tab-btn" data-tab="score">Score</button>
+                </div>
+
+                <div class="tab-content active" id="my-bets-tab">
+                    <div class="bets-list" id="rounds-list">
+                        <!-- Rounds will be added by JS -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="score-tab">
+                    <div class="score-board">
+                        <div class="score-item">
+                            <span>Player:</span>
+                            <span id="user-score">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span>CPU:</span>
+                            <span id="computer-score">0</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+
+        </div>
+    </main>
+
+    <div class="bg-doodles"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

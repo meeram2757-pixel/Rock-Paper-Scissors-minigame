@@ -1,33 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors </title>
+    <title>Rock Paper Scissors</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-    <div class="game-container">
+<body class="home-page">
+    <div class="home-container">
+        <div class="home-logo">OX</div>
         <h1>Rock Paper Scissors</h1>
-        <button onclick="playGame('rock')">Rock</button>
-        <button onclick="playGame('paper')">Paper</button>
-        <button onclick="playGame('scissors')">Scissors</button>
-        <button id="reset-btn" onclick="resetGame()">Reset Scores</button>
-        <div id="results">
-            <p id="user-choice">Your Choice: </p>
-            <p id="computer-choice">Computer Choice: </p>
-            <p id="outcome">Outcome: </p>
-        </div>
-
-        <div class="score-board">
-            <div>Player: <span id="user-score">0</span></div>
-            <div>CPU: <span id="computer-score">0</span></div>
-        </div>
-
+        <p class="home-subtitle">Challenge the CPU in the classic game</p>
+        <a href="game.html" class="play-btn">Play Game</a>
     </div>
+    <div class="home-bg-doodles"></div>
     <script src="script.js"></script>
 </body>
-
 </html>
