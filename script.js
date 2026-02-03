@@ -1,4 +1,3 @@
-// ========== Game Logic (from original code) ==========
 
 function getComputerChoice() {
     const choices = ['rock', 'paper', 'scissors'];
@@ -42,7 +41,6 @@ function playGame(userChoice) {
         scores.computer++;
     }
 
-    // Update DOM elements (preserving original IDs)
     const userChoiceEl = document.getElementById('user-choice');
     const computerChoiceEl = document.getElementById('computer-choice');
     const outcomeEl = document.getElementById('outcome');
@@ -61,11 +59,9 @@ function playGame(userChoice) {
     if (userScoreEl) userScoreEl.innerText = scores.user;
     if (computerScoreEl) computerScoreEl.innerText = scores.computer;
 
-    // Update round number (shows current round / max)
     const roundNumEl = document.getElementById('round-number');
     if (roundNumEl) roundNumEl.innerText = `${roundCount} / ${MAX_ATTEMPTS}`;
 
-    // Add round to history list
     const roundsList = document.getElementById('rounds-list');
     if (roundsList) {
         const statusClass = outcome === "You win!" ? 'win' : outcome === "You lose!" ? 'lose' : 'tie';
@@ -80,14 +76,12 @@ function playGame(userChoice) {
         roundsList.insertBefore(roundItem, roundsList.firstChild);
     }
 
-    // Highlight selected choice button
     document.querySelectorAll('.choice-btn').forEach(btn => {
         btn.classList.toggle('selected', btn.dataset.choice === userChoice);
     });
 
     roundCount++;
 
-    // After 9 attempts, disable choices and start new game
     if (roundCount > MAX_ATTEMPTS) {
         document.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
         if (outcomeEl) outcomeEl.innerText = `Game Over! Final: You ${scores.user} - CPU ${scores.computer}. New game!`;
@@ -129,7 +123,6 @@ function resetGame() {
     });
 }
 
-// ========== Tab Switching (Game page) ==========
 
 document.addEventListener('DOMContentLoaded', function () {
     const tabBtns = document.querySelectorAll('.tab-btn');
